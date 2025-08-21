@@ -1,0 +1,43 @@
+import requests
+import csv
+
+año = 1990
+primero = True
+
+for i in range(3):
+    
+    url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{str(año)}/aniofin/{str(año)}/estacion/3196/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJpZ2xlc2lhcy5tb3VyaW5oby5qb3NlQGdtYWlsLmNvbSIsImp0aSI6IjRmOTEyYTllLWEyZWEtNDM2MS05MTY4LWFlNDg5ZjE0MWUxYSIsImlzcyI6IkFFTUVUIiwiaWF0IjoxNzU1NzcwNzY1LCJ1c2VySWQiOiI0ZjkxMmE5ZS1hMmVhLTQzNjEtOTE2OC1hZTQ4OWYxNDFlMWEiLCJyb2xlIjoiIn0.ZuU1VN6aoo8E7gGKIShdNPh25sH4nCxYomQboR6yFrE"
+
+    año = año + 1
+
+    response = requests.get(url)
+
+    contenido = response.json()
+    print(contenido)
+
+    csv_url = contenido['datos']
+    csv_response = requests.get(csv_url)
+    #csv_data = csv_response.json()
+
+    if primero == True:
+        encabezado = []
+        encabezado = list(csv_response[0].keys())
+        primero = False
+
+        with open("temperatura_aemet.csv", "a", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=encabezado)
+            writer.writeheader()
+
+        for row in csv_response:
+            writer.writerow(row)
+
+        print(encabezado)
+    else:
+        with open("temperatura_aemet.csv", "a", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=encabezado)
+
+            for row in csv_data:
+                writer.writerow(row)
+        
+        
+

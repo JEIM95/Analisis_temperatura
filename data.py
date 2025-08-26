@@ -1,13 +1,23 @@
 import requests
 import csv
 import time
+import dotenv
+import os
+
+API_KEY = os.getenv('API_KEY')
+dotenv.load_dotenv()
 
 año = 1990
 primero = True
 
-for i in range(33):
+initial_year = 1990 
+final_year = 2022 
+station = 3196 
+
+
+for year in range(initial_year, final_year + 1):
     
-    url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{str(año)}/aniofin/{str(año)}/estacion/3196/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJpZ2xlc2lhcy5tb3VyaW5oby5qb3NlQGdtYWlsLmNvbSIsImp0aSI6IjRmOTEyYTllLWEyZWEtNDM2MS05MTY4LWFlNDg5ZjE0MWUxYSIsImlzcyI6IkFFTUVUIiwiaWF0IjoxNzU1NzcwNzY1LCJ1c2VySWQiOiI0ZjkxMmE5ZS1hMmVhLTQzNjEtOTE2OC1hZTQ4OWYxNDFlMWEiLCJyb2xlIjoiIn0.ZuU1VN6aoo8E7gGKIShdNPh25sH4nCxYomQboR6yFrE"
+    url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{year}/aniofin/{year}/estacion/3196/?api_key={API_KEY}"
 
     response = requests.get(url)
 
@@ -18,7 +28,7 @@ for i in range(33):
         print('Limite de peticiones. Esperar un minuto')
         time.sleep(60)
         
-        url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{str(año)}/aniofin/{str(año)}/estacion/3196/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJpZ2xlc2lhcy5tb3VyaW5oby5qb3NlQGdtYWlsLmNvbSIsImp0aSI6IjRmOTEyYTllLWEyZWEtNDM2MS05MTY4LWFlNDg5ZjE0MWUxYSIsImlzcyI6IkFFTUVUIiwiaWF0IjoxNzU1NzcwNzY1LCJ1c2VySWQiOiI0ZjkxMmE5ZS1hMmVhLTQzNjEtOTE2OC1hZTQ4OWYxNDFlMWEiLCJyb2xlIjoiIn0.ZuU1VN6aoo8E7gGKIShdNPh25sH4nCxYomQboR6yFrE"
+        url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{year}/aniofin/{year}/estacion/3196/?api_key={API_KEY}"
 
         response = requests.get(url)
 
@@ -44,6 +54,7 @@ for i in range(33):
             writer.writerows(csv_data)
 
     except ValueError:
+        print('Más opciones de las necesarias inicialmente')
         pass       
             
 

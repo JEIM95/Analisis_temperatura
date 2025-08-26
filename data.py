@@ -17,7 +17,7 @@ station = 3196
 
 for year in range(initial_year, final_year + 1):
     
-    url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{year}/aniofin/{year}/estacion/3196/?api_key={API_KEY}"
+    url = f"https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/{year}/aniofin/{year}/estacion/{station}/?api_key={API_KEY}"
 
     response = requests.get(url)
 
